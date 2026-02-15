@@ -1,0 +1,182 @@
+# 💰 Expense Anomaly Detection Platform
+
+## 🚀 Project Overview
+
+The Expense Anomaly Detection Platform is an AI-powered system designed to help businesses detect fraudulent or abnormal expenses in financial transactions.
+
+The system analyzes transaction data using Machine Learning (Isolation Forest / Autoencoders), assigns risk scores, explains suspicious patterns, and generates AI-powered fraud investigation reports.
+
+This project combines:
+
+- Full-Stack Development (React + Tailwind CSS)
+- Backend APIs (FastAPI)
+- Machine Learning (Anomaly Detection)
+- Generative AI (Automated Investigation Reports)
+- Supabase (Database & Authentication)
+
+---
+
+## 🎯 Business Problem
+
+Companies process hundreds or thousands of transactions monthly. Hidden among legitimate expenses may be:
+
+- Fraudulent transactions
+- Duplicate payments
+- Policy violations
+- Abnormal spending patterns
+- Vendor irregularities
+
+Manual auditing is slow and reactive.
+
+This platform enables proactive fraud detection.
+
+---
+
+## 🌟 Key Features
+
+### 1️⃣ Anomaly Detection Engine
+- Detects suspicious transactions using:
+  - Isolation Forest (primary model)
+  - Autoencoder (optional advanced model)
+- Assigns anomaly score (0–1)
+- Classifies risk level: Low / Medium / High
+
+### 2️⃣ Risk Explainability
+- Identifies why a transaction is flagged:
+  - Amount deviation from employee average
+  - Unusual vendor
+  - Weekend transaction
+  - Departmental threshold breach
+
+### 3️⃣ AI Fraud Investigation Reports
+- Generates structured investigation summaries
+- Creates internal audit reports
+- Drafts email templates to employees
+- Provides CFO-ready explanations
+
+### 4️⃣ Interactive Dashboard
+- View transactions with risk scores
+- Filter by employee, department, vendor
+- Risk heatmap visualization
+- Fraud trend analytics
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|--------|------------|
+| Frontend | React + Tailwind CSS |
+| Backend | FastAPI |
+| Database | Supabase (PostgreSQL) |
+| ML | scikit-learn (Isolation Forest) |
+| Advanced ML | PyTorch / TensorFlow (Autoencoder) |
+| GenAI | OpenAI API |
+| Deployment | Supabase + Vercel / Docker |
+
+---
+
+## 🧠 Machine Learning Architecture
+
+### Problem Type
+Unsupervised Learning (Anomaly Detection)
+
+Fraud labels are usually unavailable, so the model learns normal behavior and flags outliers.
+
+---
+
+### Model 1: Isolation Forest (Recommended)
+- Efficient for tabular financial data
+- Detects anomalies by isolating observations
+- Outputs anomaly score
+
+---
+
+### Model 2: Autoencoder (Advanced)
+- Neural network that reconstructs normal transactions
+- High reconstruction error = anomaly
+- Suitable for large datasets
+
+---
+
+## 🔄 System Workflow
+
+1. Upload transaction data (CSV or API)
+2. Feature engineering:
+   - Amount deviation from employee baseline
+   - Vendor frequency
+   - Departmental averages
+   - Time-based patterns
+3. ML model calculates anomaly score
+4. Risk level assigned
+5. Explanation generated
+6. AI generates fraud investigation report
+7. Dashboard displays results
+
+---
+
+## 🗂 Example Transaction Data
+
+| Field | Example |
+|--------|----------|
+| employee_id | 1023 |
+| department | Marketing |
+| amount | 4850 |
+| vendor | XYZ Consulting |
+| expense_type | Travel |
+| date | 2025-02-10 |
+| payment_method | Corporate Card |
+| location | Dubai |
+
+---
+
+## 🗃 Database Schema (Supabase)
+
+### transactions
+
+| Column | Type |
+|--------|------|
+| id | UUID |
+| employee_id | TEXT |
+| department | TEXT |
+| amount | FLOAT |
+| vendor | TEXT |
+| anomaly_score | FLOAT |
+| risk_level | TEXT |
+| explanation | JSONB |
+| created_at | TIMESTAMP |
+
+---
+
+### reports
+
+| Column | Type |
+|--------|------|
+| id | UUID |
+| transaction_id | UUID |
+| ai_report | TEXT |
+| status | TEXT |
+| reviewed_by | TEXT |
+| created_at | TIMESTAMP |
+
+---
+
+## ⚙ Installation & Setup
+
+### Backend (FastAPI)
+
+```bash
+git clone https://github.com/yourusername/expense-anomaly-platform.git
+cd backend
+
+python -m venv venv
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+export SUPABASE_URL=your_url
+export SUPABASE_KEY=your_key
+export OPENAI_API_KEY=your_key
+
+uvicorn main:app --reload
+![1771155194995](image/readme/1771155194995.png)![1771155199748](image/readme/1771155199748.png)![1771155200946](image/readme/1771155200946.png)
